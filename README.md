@@ -67,11 +67,9 @@ House_price_prediction/
 │   ├── model_metrics.csv
 │   └── model_environment.txt
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   └── raw/
 ├── notebook/
 │   ├── deep_eda.ipynb
-│   ├── eda_and_cleaning.ipynb
 │   └── house_price_regression_workflow.ipynb
 ├── src/house_price_prediction/
 │   ├── config.py
@@ -90,14 +88,6 @@ From the project root:
 
 ```powershell
 uv sync
-```
-
-Or, with standard Python tooling:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e .
 ```
 
 ## Run Tests
@@ -173,6 +163,7 @@ docker compose down
 - `Renovation Year = 0` is retained as a meaningful "not renovated" sentinel.
 - Identifier-like fields such as `id`, raw `Date`, and `Postal Code` are not automatically treated as ordinary numeric predictors.
 - IQR flags are retained for review rather than silently deleting potentially valid observations.
+- Dependencies are managed with `pyproject.toml` and `uv.lock` (instead of maintaining a second requirements file).
 - VIF is used as a diagnostic for multicollinearity; high VIF is not automatically considered model failure.
 - The saved artifact should be retrained and revalidated after environment or data changes. Environment metadata is stored in `artifacts/model_environment.txt`.
 
